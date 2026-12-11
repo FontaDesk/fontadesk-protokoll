@@ -1,6 +1,6 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick). Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
@@ -20,6 +20,8 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 - Bestätigungen werden ganz normal gewertet und dürfen die Richtung drehen.
 - Nur diese Zeitpunkte zählen. Zusätzliche Kommentare im Stream werden nicht gewertet.
 - Fällt eine Einschätzung aus (Technik), wird sie als „ausgefallen“ eingetragen und **nicht nachgeholt**.
+- Fällt ein Fenster in eine **Marktpause** (Wochenende, Feiertage, Weihnachten/Neujahr), wird es als **„Markt geschlossen“** eingetragen und nicht gewertet.
+- **Zeitumstellung:** Die Zeiten bleiben immer fest in Berliner Zeit. In den Wochen, in denen die USA und Europa zu unterschiedlichen Terminen auf Sommer- bzw. Winterzeit umstellen, verschieben sich die echten Handelssessions (vor allem New York) um eine Stunde gegenüber diesen Zeiten.
 
 ## 2. Was eine Einschätzung enthält
 Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs zum Zeitpunkt (Bid),
@@ -62,7 +64,7 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 - Nichts wird gelöscht. Fehler werden in `korrekturen.jsonl` ergänzt.
 
 ## 8. Monatsauswertung
-Je Liste (Session / Tagesausblick): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen), Quote, Punkte, Vergleiche,
+Je Liste (Session / Tagesausblick): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / Markt geschlossen), Quote, Punkte, Vergleiche,
 Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Julia-Ergebnis, was wir ändern.
 
 **Keine Anlageberatung. Kein Signal. Keine Empfehlung.**
