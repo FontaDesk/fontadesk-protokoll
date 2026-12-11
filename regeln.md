@@ -1,34 +1,52 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick). Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
-- Zwei pro Handelstag: **08:00** und **14:30** Berliner Zeit.
-- Nur diese zwei zählen. Zusätzliche Kommentare im Stream werden nicht gewertet.
+Pro Handelstag gibt es **6 Session-Einschätzungen** und **1 Tagesausblick** (Berliner Zeit).
+Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
+
+| Zeitpunkt | Name | gilt bis | Fensterlänge |
+|---|---|---|---|
+| 05:00 | Asien | 08:00 | 3 h |
+| 08:00 | Asien-Bestätigung | 11:00 | 3 h |
+| 11:00 | London | 13:00 | 2 h |
+| 13:00 | London-Bestätigung | 14:30 | 1,5 h |
+| 14:30 | New York | 18:00 | 3,5 h |
+| 18:00 | New-York-Bestätigung | 22:00 | 4 h |
+| 08:00 | **Tagesausblick** (eigene Zeile) | 08:00 nächster Handelstag | 24 h |
+
+- Bestätigungen werden ganz normal gewertet und dürfen die Richtung drehen.
+- Nur diese Zeitpunkte zählen. Zusätzliche Kommentare im Stream werden nicht gewertet.
 - Fällt eine Einschätzung aus (Technik), wird sie als „ausgefallen“ eingetragen und **nicht nachgeholt**.
 
 ## 2. Was eine Einschätzung enthält
-Richtung (bullisch / neutral / bärisch) für **4 h** und **24 h**, Sicherheit (niedrig / mittel / hoch),
-Kurs zum Zeitpunkt (Bid), ATR(14) auf H4 und D1 **zum Zeitpunkt**, kurze Begründung, verwendetes KI-Modell, Regel-Version.
+Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs zum Zeitpunkt (Bid),
+ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, verwendetes KI-Modell, Regel-Version.
 
 ## 3. Wie gewertet wird
-- Verglichen wird nur der **Kurs am Ende** des Zeitraums (Bid, Schluss der M1-Kerze) mit dem Kurs beim Start.
-- Zeiträume zählen in **Handelszeit**: 24 h ab Freitag 14:30 endet Montag 14:30. Liegt das Ende in einer Handelspause, gilt der erste Kurs danach.
-- **Schwelle:** 0,25 × ATR(14) – H4 für 4 h, D1 für 24 h – mit dem gespeicherten ATR-Wert.
+- Verglichen wird nur der **Kurs am Ende** des Fensters (Bid, Schluss der M1-Kerze) mit dem Kurs beim Start.
+- Der Tagesausblick zählt in **Handelszeit**: ab Freitag 08:00 endet er Montag 08:00. Liegt ein Ende in einer Handelspause, gilt der erste Kurs danach.
+- **Schwelle Session-Einschätzungen:** ¼ × ATR(14, H1) × √(Fensterlänge in Stunden).
+  Die Schwelle wächst mit der Wurzel der Zeit, weil Kursschwankungen ungefähr so mit der Zeit wachsen.
+  Beispiel bei ATR(14, H1) = 10 $: 1,5 h → 3,06 $ · 2 h → 3,54 $ · 3 h → 4,33 $ · 3,5 h → 4,68 $ · 4 h → 5,00 $.
+- **Schwelle Tagesausblick:** ¼ × ATR(14, D1). Beispiel bei ATR(14, D1) = 52 $ → 13 $.
+- Es gilt immer der **gespeicherte** ATR-Wert vom Zeitpunkt der Einschätzung.
 - **Bullisch/bärisch:** Treffer, wenn der Kurs mindestens die Schwelle in die richtige Richtung gelaufen ist; Fehler, wenn mindestens die Schwelle in die falsche Richtung; dazwischen „kein Urteil“ (wird angezeigt, zählt aber nicht).
-- **Neutral:** Treffer, wenn die Bewegung kleiner als die Schwelle bleibt. Neutral wird **getrennt** ausgewiesen und nicht mit Münzwurf verglichen, sondern damit, wie oft Gold zu dieser Uhrzeit ohnehin ruhig blieb.
-- 4 h und 24 h werden **getrennt** ausgewertet.
+- **Neutral:** Treffer, wenn die Bewegung kleiner als die Schwelle bleibt. Neutral wird **getrennt** ausgewiesen und nicht mit Münzwurf verglichen, sondern damit, wie oft Gold im selben Fenster ohnehin ruhig blieb.
+- **Session-Liste und Tagesausblick werden getrennt ausgewertet und nie zusammengezählt.**
 
-## 4. Kennzahlen
+## 4. Kennzahlen (je Liste getrennt)
 - Trefferquote (nur bullisch/bärisch, ohne „kein Urteil“) mit 95-%-Vertrauensbereich und Anzahl.
-- Punkte in ATR-Einheiten: + Bewegung in Richtung der Einschätzung, − dagegen.
-- Trefferquote je Sicherheitsstufe.
-- Pflicht-Vergleiche: Münzwurf (50 %), „Richtung des Vortags fortsetzen“, „immer long“.
+- Punkte in Schwellen-Einheiten: + Bewegung in Richtung der Einschätzung, − dagegen (so sind kurze und lange Fenster vergleichbar).
+- Trefferquote je Sicherheitsstufe und je Session (Asien, London, New York, jeweils mit Bestätigung).
+- Pflicht-Vergleiche: Münzwurf (50 %), „Richtung des vorigen Fensters fortsetzen“, „immer long“.
 
 ## 5. Aussagekraft
-Vor **100** gewerteten Einschätzungen gibt es keine Aussage „das Desk ist gut“.
+Vor **100** gewerteten Einschätzungen (je Liste) gibt es keine Aussage „das Desk ist gut“.
 Als „besser als Zufall“ gilt erst (einseitig, 95 %): 100 Wertungen ab 59 %, 200 ab 56,5 %, 500 ab 54 %.
+Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die Zahlen sind deshalb eher etwas zu günstig.
 
 ## 6. Julia-EA-Trades
 - Gezählt wird jeder **abgeschlossene** Trade ab dem ersten Live-Tag (nicht rückwirkend).
@@ -44,7 +62,7 @@ Als „besser als Zufall“ gilt erst (einseitig, 95 %): 100 Wertungen ab 59 %, 
 - Nichts wird gelöscht. Fehler werden in `korrekturen.jsonl` ergänzt.
 
 ## 8. Monatsauswertung
-Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen), Quoten 4 h und 24 h, Punkte, Vergleiche,
-Quote je Sicherheitsstufe, beste und schlechteste Einschätzung, Julia-Ergebnis, was wir ändern.
+Je Liste (Session / Tagesausblick): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen), Quote, Punkte, Vergleiche,
+Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Julia-Ergebnis, was wir ändern.
 
 **Keine Anlageberatung. Kein Signal. Keine Empfehlung.**

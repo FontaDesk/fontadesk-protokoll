@@ -11,7 +11,7 @@ Kann eine KI Gold besser einschätzen als ein Münzwurf? Diese Liste zeigt es �
 |---|---|
 | `regeln.md` | die Regeln, nach denen gewertet wird |
 | `einschaetzungen/` | jede Einschätzung mit Zeit, Kurs, ATR, Richtung, Sicherheit, Prüfwert |
-| `wertungen/` | Ergebnis nach Ablauf von 4 h und 24 h |
+| `wertungen/` | Ergebnis nach Ablauf jedes Fensters (Sessions und Tagesausblick getrennt) |
 | `julia/` | abgeschlossene Julia-EA-Trades (nach Kosten, in Cent) |
 | `korrekturen.jsonl` | Fehler werden hier ergänzt, nie überschrieben |
 
