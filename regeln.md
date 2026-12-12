@@ -31,7 +31,7 @@ ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kur
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
 
 ## 3. Wie gewertet wird
-- **Kursquelle:** Bid-Kurs aus dem **RoboForex-MT4**, jeweils der **Schluss der M1-Kerze**.
+- **Kursquelle:** Bid-Kurs aus dem **MT4 des Brokers** (MT4-Brokerkurs), jeweils der **Schluss der M1-Kerze**.
 - **Startkurs** = Schluss der M1-Kerze, die genau zum Fensterbeginn endet (für 05:00 die Kerze 04:59–05:00). Gewertet wird ab diesem Kurs, nicht ab dem Kurs bei der Abgabe. Der Startkurs wird zum Fensterbeginn hier eingetragen.
 - **Endkurs** = Schluss der M1-Kerze, die genau zum Fensterende endet. Verglichen wird nur Endkurs mit Startkurs.
 - Die Serverzeit des MT4 weicht von der Berliner Zeit ab; die Kerzenzeiten werden vorher in Berliner Zeit umgerechnet.

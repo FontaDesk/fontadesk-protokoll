@@ -4,7 +4,7 @@ Sie werden automatisch hochgeladen: jede Einschätzung 5 Minuten vor ihrem Fenst
 | `art` | Bedeutung |
 |---|---|
 | `session` / `tag` | die Einschätzung (Status `abgegeben`, `ausgefallen` oder `markt_geschlossen`), mit Modellname |
-| `startkurs` | Bid-Kurs zum Fensterbeginn (RoboForex-MT4, Schluss der M1-Kerze), `bezug` = Einschätzung |
+| `startkurs` | Bid-Kurs zum Fensterbeginn (MT4-Brokerkurs, Schluss der M1-Kerze), `bezug` = Einschätzung |
 | `x_stimmung` | Stimmung zu Gold auf X, 1× pro Handelstag (14:20), mit Abrufzeit und Anzahl gelesener Beiträge |
 | `zu_spaet` | Einschätzung stand nicht vor Fensterbeginn hier → wird nicht gewertet |
 
