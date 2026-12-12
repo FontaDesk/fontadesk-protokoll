@@ -28,7 +28,7 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs bei der Abgabe (Bid, nur zur Information),
 ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, verwendetes KI-Modell, Regel-Version.
 
-**Stimmung auf X:** wird **1× pro Handelstag um 04:45** (Berliner Zeit) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle Einschätzungen dieses Tages bekommen denselben Wert als einen Hinweis unter vielen.
+**Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
 
 ## 3. Wie gewertet wird
 - **Kursquelle:** Bid-Kurs aus dem **RoboForex-MT4**, jeweils der **Schluss der M1-Kerze**.
