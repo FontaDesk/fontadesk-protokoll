@@ -1,6 +1,6 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
@@ -27,6 +27,8 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 ## 2. Was eine Einschätzung enthält
 Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs bei der Abgabe (Bid, nur zur Information),
 ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, verwendetes KI-Modell, Regel-Version.
+
+**Stimmung auf X:** wird **1× pro Handelstag um 04:45** (Berliner Zeit) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle Einschätzungen dieses Tages bekommen denselben Wert als einen Hinweis unter vielen.
 
 ## 3. Wie gewertet wird
 - **Kursquelle:** Bid-Kurs aus dem **RoboForex-MT4**, jeweils der **Schluss der M1-Kerze**.

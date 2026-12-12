@@ -5,6 +5,7 @@ Sie werden automatisch hochgeladen: jede Einschätzung 5 Minuten vor ihrem Fenst
 |---|---|
 | `session` / `tag` | die Einschätzung (Status `abgegeben`, `ausgefallen` oder `markt_geschlossen`), mit Modellname |
 | `startkurs` | Bid-Kurs zum Fensterbeginn (RoboForex-MT4, Schluss der M1-Kerze), `bezug` = Einschätzung |
+| `x_stimmung` | Stimmung zu Gold auf X, 1× pro Handelstag, mit Abrufzeit und Anzahl gelesener Beiträge |
 | `zu_spaet` | Einschätzung stand nicht vor Fensterbeginn hier → wird nicht gewertet |
 
 Jede Zeile hat `vorher_hash` und `hash` (SHA-256). Ändert jemand eine alte Zeile, passt die Kette nicht mehr.
