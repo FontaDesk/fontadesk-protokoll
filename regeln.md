@@ -1,6 +1,6 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
@@ -17,6 +17,7 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 | 18:00 | New-York-Bestätigung | 22:00 | 4 h |
 | 08:00 | **Tagesausblick** (eigene Zeile) | 08:00 nächster Handelstag | 24 h |
 
+- **Abgabe 5 Minuten vor dem Fenster:** Jede Einschätzung wird 5 Minuten vor Fensterbeginn erstellt (z. B. 04:55 für 05:00) und sofort hier ins öffentliche Protokoll hochgeladen. Sie **muss vor Fensterbeginn** hier stehen. Steht sie nicht rechtzeitig hier, wird sie als „zu spät“ markiert und **nicht gewertet**.
 - Bestätigungen werden ganz normal gewertet und dürfen die Richtung drehen.
 - Nur diese Zeitpunkte zählen. Zusätzliche Kommentare im Stream werden nicht gewertet.
 - Fällt eine Einschätzung aus (Technik), wird sie als „ausgefallen“ eingetragen und **nicht nachgeholt**.
@@ -24,11 +25,15 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 - **Zeitumstellung:** Die Zeiten bleiben immer fest in Berliner Zeit. In den Wochen, in denen die USA und Europa zu unterschiedlichen Terminen auf Sommer- bzw. Winterzeit umstellen, verschieben sich die echten Handelssessions (vor allem New York) um eine Stunde gegenüber diesen Zeiten.
 
 ## 2. Was eine Einschätzung enthält
-Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs zum Zeitpunkt (Bid),
+Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs bei der Abgabe (Bid, nur zur Information),
 ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, verwendetes KI-Modell, Regel-Version.
 
 ## 3. Wie gewertet wird
-- Verglichen wird nur der **Kurs am Ende** des Fensters (Bid, Schluss der M1-Kerze) mit dem Kurs beim Start.
+- **Kursquelle:** Bid-Kurs aus dem **RoboForex-MT4**, jeweils der **Schluss der M1-Kerze**.
+- **Startkurs** = Schluss der M1-Kerze, die genau zum Fensterbeginn endet (für 05:00 die Kerze 04:59–05:00). Gewertet wird ab diesem Kurs, nicht ab dem Kurs bei der Abgabe. Der Startkurs wird zum Fensterbeginn hier eingetragen.
+- **Endkurs** = Schluss der M1-Kerze, die genau zum Fensterende endet. Verglichen wird nur Endkurs mit Startkurs.
+- Die Serverzeit des MT4 weicht von der Berliner Zeit ab; die Kerzenzeiten werden vorher in Berliner Zeit umgerechnet.
+- Fehlt die M1-Kerze zum Fensterbeginn (z. B. Kursaussetzer), wird das Fenster nicht gewertet.
 - Der Tagesausblick zählt in **Handelszeit**: ab Freitag 08:00 endet er Montag 08:00. Liegt ein Ende in einer Handelspause, gilt der erste Kurs danach.
 - **Schwelle Session-Einschätzungen:** ¼ × ATR(14, H1) × √(Fensterlänge in Stunden).
   Die Schwelle wächst mit der Wurzel der Zeit, weil Kursschwankungen ungefähr so mit der Zeit wachsen.
@@ -58,13 +63,13 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 - Im Stream werden Julia-Trades **5 Minuten verzögert** gezeigt. Das ist kein Signal.
 
 ## 7. Fälschungssicherheit
-- Jede Einschätzung wird **vor** Beginn ihres Zeitraums hier eingetragen.
+- Jede Einschätzung wird **vor** Beginn ihres Zeitraums hier eingetragen (automatisch, 5 Minuten vorher). Die Uhrzeit des Hochladens zeigt GitHub bei jeder Änderung.
 - Jeder Eintrag enthält den Prüfwert (SHA-256) des vorherigen – ändert man einen alten Eintrag, bricht die Kette.
 - Zusätzlich täglich ein OpenTimestamps-Zeitstempel der Tagesdatei.
 - Nichts wird gelöscht. Fehler werden in `korrekturen.jsonl` ergänzt.
 
 ## 8. Monatsauswertung
-Je Liste (Session / Tagesausblick): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / Markt geschlossen), Quote, Punkte, Vergleiche,
+Je Liste (Session / Tagesausblick): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / zu spät / Markt geschlossen), Quote, Punkte, Vergleiche,
 Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Julia-Ergebnis, was wir ändern.
 
 **Keine Anlageberatung. Kein Signal. Keine Empfehlung.**
