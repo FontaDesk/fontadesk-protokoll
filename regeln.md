@@ -1,6 +1,6 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung; 13.12.: Zweitmeinung Claude, Fontanelli EA). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung; 13.12.: Zweitmeinung Claude, Fontanelli EA, US-Realzins als Eingang). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
@@ -34,6 +34,8 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 ## 2a. Was eine Einschätzung enthält
 Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs bei der Abgabe (Bid, nur zur Information),
 ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, welche KI (xAI oder Claude), verwendetes KI-Modell, Regel-Version.
+
+**Eingänge (für beide KIs gleich, nur Hinweise, keine Signale):** Technik (Trend MA 20/50, RSI, ATR, Drehpunkt), **Dollar & Zinsen** (Dollar-Index berechnet aus 5 Währungspaaren, ohne SEK; **US-Rendite 10 Jahre real** von FRED, Federal Reserve Bank of St. Louis, täglich), Wirtschaftskalender, News (Ton und Menge, GDELT Project), Stimmung (X, Privattrader Myfxbook) und Großanleger (CFTC COT, wöchentlich).
 
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
 
