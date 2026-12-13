@@ -1,6 +1,6 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung; 13.12.: Zweitmeinung Claude, Fontanelli EA, US-Realzins als Eingang). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung; 13.12.: Claude als zweite KI, Fontanelli EA, US-Realzins; 13.12. abends: beide KIs gleichrangig, Desk-Urteil nur bei Einigkeit, Eingänge der KI genau festgelegt). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
@@ -25,19 +25,36 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 - **Zeitumstellung:** Die Zeiten bleiben immer fest in Berliner Zeit. In den Wochen, in denen die USA und Europa zu unterschiedlichen Terminen auf Sommer- bzw. Winterzeit umstellen, verschieben sich die echten Handelssessions (vor allem New York) um eine Stunde gegenüber diesen Zeiten.
 
 ## 2. Wer einschätzt
-- **Offizielle Einschätzung: xAI** (Modell Grok über die xAI-Schnittstelle).
-- **Zweitmeinung: Claude** (Anthropic) – ab dem ersten Live-Tag öffentlich, damit niemand später nur die bessere KI zeigen kann.
-- Beide bekommen **dieselbe Anweisung, dieselben Eingaben und denselben Zeitpunkt** und arbeiten **unabhängig** voneinander (keine sieht die Antwort der anderen). Der Prüfwert `eingabe_sha256` in beiden Einträgen zeigt, dass die Eingaben gleich waren.
-- Sind sich beide nicht einig (andere Richtung), werden **beide** gezeigt, mit dem Hinweis **„uneinig“**. Offiziell gilt xAI.
+- **Zwei KIs, gleichberechtigt:** **xAI** (Modell Grok über die xAI-Schnittstelle) und **Claude** (Anthropic). Keine ist „offiziell“ – beide stehen ab dem ersten Live-Tag öffentlich hier, damit niemand später nur die bessere KI zeigen kann.
+- Beide bekommen **dieselbe Anweisung, dieselben Eingänge und denselben Zeitpunkt** und arbeiten **unabhängig** voneinander (keine sieht die Antwort der anderen). Der Prüfwert `eingabe_sha256` in beiden Einträgen zeigt, dass die Eingaben gleich waren.
+- **Desk-Urteil nur, wenn beide einig sind** (gleiche Richtung). Sind sie uneinig, werden beide gezeigt, mit dem Hinweis **„uneinig – kein gemeinsames Urteil“**.
 - Einschätzungen erzeugt mit xAI und Claude, **keine Partnerschaft**.
 
 ## 2a. Was eine Einschätzung enthält
-Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs bei der Abgabe (Bid, nur zur Information),
-ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, welche KI (xAI oder Claude), verwendetes KI-Modell, Regel-Version.
+Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Teilnoten Technik / Makro / Stimmung (−2 bis +2), Kurs bei der Abgabe (Bid, nur zur Information),
+ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, welche KI (xAI oder Claude), verwendetes KI-Modell, Regel-Version
+und **alle Eingänge zum Abgabezeitpunkt** (Feld `eingaenge`, eingefroren). So lässt sich später prüfen, welche Eingänge geholfen haben.
 
-**Eingänge (für beide KIs gleich, nur Hinweise, keine Signale):** Technik (Trend MA 20/50, RSI, ATR, Drehpunkt), **Dollar & Zinsen** (Dollar-Index berechnet aus 5 Währungspaaren, ohne SEK; **US-Rendite 10 Jahre real** von FRED, Federal Reserve Bank of St. Louis, täglich), Wirtschaftskalender, News (Ton und Menge, GDELT Project), Stimmung (X, Privattrader Myfxbook) und Großanleger (CFTC COT, wöchentlich).
+## 2b. Eingänge der KI (für beide gleich, nur Hinweise, keine Signale)
+Alle Werte werden **fertig berechnet** übergeben, jeweils mit Zahl **und** Klartext. Die KIs rechnen nichts selbst.
+
+1. **Technik** (Kurs aus dem MT4-Brokerkurs, Stundenkerzen H1):
+   - **Marktlage:** ADX(14) ab 25 = „Trend“, unter 20 = „seitwärts“, dazwischen „unklar“. Dazu die Bollinger-Breite (20, 2) im Vergleich zu ihrem Durchschnitt der letzten 100 Stunden: unter 0,8× = „eng“, über 1,2× = „weit“, sonst „normal“.
+   - **Kurs zu MA 20 und MA 50:** „über beiden“, „unter beiden“ oder „dazwischen“.
+   - **VWAP** (Tagesanker 00:00 Berliner Zeit): „über VWAP“ / „unter VWAP“, Abstand in $ und in ATR-Anteilen.
+   - **RSI(14):** über 70 = „überkauft“, unter 30 = „überverkauft“, sonst „normal“.
+   - **Drehpunkt, R1, S1** (klassisch aus dem Vortag): „nahe R1 / S1 / Drehpunkt“, wenn der Kurs höchstens ¼ × ATR(14, H1) entfernt ist, sonst „dazwischen“.
+   - **Schwankung:** ATR(14) auf H1 und D1.
+   - Ist die Marktlage „seitwärts“, ist eine Bewegung über die Schwelle weniger wahrscheinlich; „neutral“ ist dann oft die ehrlichere Einschätzung (steht so in der Anweisung).
+2. **Dollar, Zinsen & Minen:** Dollar-Index, berechnet aus 5 Währungspaaren (ohne SEK, kein offizieller DXY); **US-Rendite 10 Jahre real** (FRED, Federal Reserve Bank of St. Louis, täglich); **Goldminen** (Veränderung zum Vortag und Unterschied zu Gold; ist die US-Börse zu, wird der Schluss vom Vortag als „alt“ markiert).
+3. **Kalender:** Termine mit gleichem Datum, gleicher Uhrzeit und gleichem Land werden **als ein Block** übergeben, wichtigste zuerst (z. B. „14:30 USD: NFP, Arbeitslosenquote, Stundenlöhne – 3 gleichzeitig, hohe Wichtigkeit“). Übergeben werden die nächsten bis zu 3 Blöcke mit mittlerer oder hoher Wichtigkeit.
+4. **News:** Ton und Menge der Gold-Nachrichten (GDELT Project) und einige Überschriften.
+5. **Stimmung (Kleinanleger):** Privattrader – Retail-Trader (Anteil long, Myfxbook) und die **Stimmung auf X**.
+6. **Großanleger (COT):** CFTC-Bericht „Commitments of Traders“ (Disaggregated, Gold COMEX), wöchentlich, Stand jeweils **Dienstag**, veröffentlicht freitags. Übergeben werden **Fonds** (Managed Money, netto, Veränderung zur Vorwoche) und **Swap Dealer** (vor allem große Banken, netto; sie sichern meist Kundengeschäfte ab, deshalb nur ein schwacher Hinweis). **Minen** aus dem COT-Bericht werden **nur angezeigt** und gehen nicht an die KIs. Der Bericht nennt keine Banknamen.
 
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
+
+Eingänge, Grenzwerte und Anweisung werden **nur zum 1. eines Monats** geändert und vorher hier angekündigt.
 
 ## 3. Wie gewertet wird
 - **Kursquelle:** Bid-Kurs aus dem **MT4 des Brokers** (MT4-Brokerkurs), jeweils der **Schluss der M1-Kerze**.
@@ -57,9 +74,9 @@ ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kur
 
 ## 4. Listen und Kennzahlen (je Liste getrennt)
 Eigene Zeilen in der Trefferliste, **nie zusammengezählt**:
-- Sessions · **xAI** (offiziell)
-- Sessions · **Claude** (Zweitmeinung)
-- Sessions · **nur wenn beide einig** (nur Fenster, in denen xAI und Claude dieselbe Richtung hatten)
+- Sessions · **xAI**
+- Sessions · **Claude**
+- Sessions · **wenn beide einig** (nur Fenster, in denen xAI und Claude dieselbe Richtung hatten = Desk-Urteil)
 - Tagesausblick · xAI / Claude (getrennt)
 - **Fontanelli EA** · Trades
 
@@ -80,7 +97,7 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 - Der EA eröffnet je Kursziel eine eigene Order. Orders gleicher Richtung, die innerhalb von 60 Sekunden eröffnet wurden, zählen zusammen als **ein** Trade.
 - Treffer = Trade schließt insgesamt **mit Gewinn nach Kosten** (Spread, Swap, Kommission).
 - Immer zusätzlich das Ergebnis in **Cent**.
-- Im Stream werden Fontanelli-EA-Trades **5 Minuten verzögert** gezeigt. Das ist kein Signal.
+- Im Stream werden Fontanelli-EA-Trades **5 Minuten verzögert** gezeigt. Das ist kein Signal und kein Signaldienst.
 
 ## 7. Fälschungssicherheit
 - Jede Einschätzung wird **vor** Beginn ihres Zeitraums hier eingetragen (automatisch, 5 Minuten vorher). Die Uhrzeit des Hochladens zeigt GitHub bei jeder Änderung.
@@ -92,4 +109,4 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 Je Liste (siehe Abschnitt 4): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / zu spät / Markt geschlossen), Quote, Punkte, Vergleiche,
 Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Fontanelli-EA-Ergebnis, was wir ändern.
 
-**Keine Anlageberatung. Kein Signal. Keine Empfehlung.**
+**Keine Anlageberatung. Kein Signaldienst. Keine Empfehlung.**
