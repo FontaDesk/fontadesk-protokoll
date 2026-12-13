@@ -1,6 +1,6 @@
 # FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung; 13.12.: Zweitmeinung Claude, Fontanelli EA). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 1. Wann es Einschätzungen gibt
@@ -24,9 +24,16 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 - Fällt ein Fenster in eine **Marktpause** (Wochenende, Feiertage, Weihnachten/Neujahr), wird es als **„Markt geschlossen“** eingetragen und nicht gewertet.
 - **Zeitumstellung:** Die Zeiten bleiben immer fest in Berliner Zeit. In den Wochen, in denen die USA und Europa zu unterschiedlichen Terminen auf Sommer- bzw. Winterzeit umstellen, verschieben sich die echten Handelssessions (vor allem New York) um eine Stunde gegenüber diesen Zeiten.
 
-## 2. Was eine Einschätzung enthält
+## 2. Wer einschätzt
+- **Offizielle Einschätzung: xAI** (Modell Grok über die xAI-Schnittstelle).
+- **Zweitmeinung: Claude** (Anthropic) – ab dem ersten Live-Tag öffentlich, damit niemand später nur die bessere KI zeigen kann.
+- Beide bekommen **dieselbe Anweisung, dieselben Eingaben und denselben Zeitpunkt** und arbeiten **unabhängig** voneinander (keine sieht die Antwort der anderen). Der Prüfwert `eingabe_sha256` in beiden Einträgen zeigt, dass die Eingaben gleich waren.
+- Sind sich beide nicht einig (andere Richtung), werden **beide** gezeigt, mit dem Hinweis **„uneinig“**. Offiziell gilt xAI.
+- Einschätzungen erzeugt mit xAI und Claude, **keine Partnerschaft**.
+
+## 2a. Was eine Einschätzung enthält
 Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Kurs bei der Abgabe (Bid, nur zur Information),
-ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, verwendetes KI-Modell, Regel-Version.
+ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, welche KI (xAI oder Claude), verwendetes KI-Modell, Regel-Version.
 
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
 
@@ -46,7 +53,15 @@ ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kur
 - **Neutral:** Treffer, wenn die Bewegung kleiner als die Schwelle bleibt. Neutral wird **getrennt** ausgewiesen und nicht mit Münzwurf verglichen, sondern damit, wie oft Gold im selben Fenster ohnehin ruhig blieb.
 - **Session-Liste und Tagesausblick werden getrennt ausgewertet und nie zusammengezählt.**
 
-## 4. Kennzahlen (je Liste getrennt)
+## 4. Listen und Kennzahlen (je Liste getrennt)
+Eigene Zeilen in der Trefferliste, **nie zusammengezählt**:
+- Sessions · **xAI** (offiziell)
+- Sessions · **Claude** (Zweitmeinung)
+- Sessions · **nur wenn beide einig** (nur Fenster, in denen xAI und Claude dieselbe Richtung hatten)
+- Tagesausblick · xAI / Claude (getrennt)
+- **Fontanelli EA** · Trades
+
+Kennzahlen je Liste:
 - Trefferquote (nur bullisch/bärisch, ohne „kein Urteil“) mit 95-%-Vertrauensbereich und Anzahl.
 - Punkte in Schwellen-Einheiten: + Bewegung in Richtung der Einschätzung, − dagegen (so sind kurze und lange Fenster vergleichbar).
 - Trefferquote je Sicherheitsstufe und je Session (Asien, London, New York, jeweils mit Bestätigung).
@@ -57,12 +72,13 @@ Vor **100** gewerteten Einschätzungen (je Liste) gibt es keine Aussage „das D
 Als „besser als Zufall“ gilt erst (einseitig, 95 %): 100 Wertungen ab 59 %, 200 ab 56,5 %, 500 ab 54 %.
 Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die Zahlen sind deshalb eher etwas zu günstig.
 
-## 6. Julia-EA-Trades
+## 6. Fontanelli-EA-Trades
+**Fontanelli EA: zugekaufter Handels-EA mit eigenen Einstellungen.**
 - Gezählt wird jeder **abgeschlossene** Trade ab dem ersten Live-Tag (nicht rückwirkend).
-- Teilverkäufe zählen zusammen als **ein** Trade (über die ursprüngliche Ticketnummer).
+- Der EA eröffnet je Kursziel eine eigene Order. Orders gleicher Richtung, die innerhalb von 60 Sekunden eröffnet wurden, zählen zusammen als **ein** Trade.
 - Treffer = Trade schließt insgesamt **mit Gewinn nach Kosten** (Spread, Swap, Kommission).
 - Immer zusätzlich das Ergebnis in **Cent**.
-- Im Stream werden Julia-Trades **5 Minuten verzögert** gezeigt. Das ist kein Signal.
+- Im Stream werden Fontanelli-EA-Trades **5 Minuten verzögert** gezeigt. Das ist kein Signal.
 
 ## 7. Fälschungssicherheit
 - Jede Einschätzung wird **vor** Beginn ihres Zeitraums hier eingetragen (automatisch, 5 Minuten vorher). Die Uhrzeit des Hochladens zeigt GitHub bei jeder Änderung.
@@ -71,7 +87,7 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 - Nichts wird gelöscht. Fehler werden in `korrekturen.jsonl` ergänzt.
 
 ## 8. Monatsauswertung
-Je Liste (Session / Tagesausblick): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / zu spät / Markt geschlossen), Quote, Punkte, Vergleiche,
-Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Julia-Ergebnis, was wir ändern.
+Je Liste (siehe Abschnitt 4): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / zu spät / Markt geschlossen), Quote, Punkte, Vergleiche,
+Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Fontanelli-EA-Ergebnis, was wir ändern.
 
 **Keine Anlageberatung. Kein Signal. Keine Empfehlung.**

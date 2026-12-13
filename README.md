@@ -1,18 +1,19 @@
 # FontaDesk – öffentliches Protokoll
 
 Hier steht **jede** Einschätzung des FontaDesk-Livestreams zu Gold (XAUUSD) – bevor der bewertete Zeitraum beginnt –
-und später ihre Wertung. Dazu jeder abgeschlossene Trade des Julia-EA, der im Stream gezeigt wird.
+und später ihre Wertung. Dazu jeder abgeschlossene Trade des Fontanelli EA (zugekaufter Handels-EA mit eigenen Einstellungen), der im Stream gezeigt wird.
 Auch die Fehltreffer. Nichts wird gelöscht.
 
 **Keine Anlageberatung. Kein Signal. Keine Empfehlung.** Die Einschätzungen sind ein offenes Experiment:
 Kann eine KI Gold besser einschätzen als ein Münzwurf? Diese Liste zeigt es – oder eben nicht.
+Offiziell schätzt **xAI** ein, **Claude** gibt unabhängig eine Zweitmeinung. Einschätzungen erzeugt mit xAI und Claude, keine Partnerschaft.
 
 | Datei / Ordner | Inhalt |
 |---|---|
 | `regeln.md` | die Regeln, nach denen gewertet wird |
 | `einschaetzungen/` | jede Einschätzung mit Zeit, Kurs, ATR, Richtung, Sicherheit, Prüfwert |
 | `wertungen/` | Ergebnis nach Ablauf jedes Fensters (Sessions und Tagesausblick getrennt) |
-| `julia/` | abgeschlossene Julia-EA-Trades (nach Kosten, in Cent) |
+| `fontanelli/` | abgeschlossene Fontanelli-EA-Trades (nach Kosten, in Cent) |
 | `korrekturen.jsonl` | Fehler werden hier ergänzt, nie überschrieben |
 
 Stand: noch kein Live-Tag. Die Regeln sind ein Entwurf und werden vor dem ersten Live-Tag festgeschrieben.
