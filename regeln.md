@@ -25,14 +25,14 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 - **Zeitumstellung:** Die Zeiten bleiben immer fest in Berliner Zeit. In den Wochen, in denen die USA und Europa zu unterschiedlichen Terminen auf Sommer- bzw. Winterzeit umstellen, verschieben sich die echten Handelssessions (vor allem New York) um eine Stunde gegenüber diesen Zeiten.
 
 ## 2. Wer einschätzt
-- **Zwei KIs, gleichberechtigt:** **xAI** (Modell Grok über die xAI-Schnittstelle) und **Claude** (Anthropic). Keine ist „offiziell“ – beide stehen ab dem ersten Live-Tag öffentlich hier, damit niemand später nur die bessere KI zeigen kann.
+- **Zwei KIs, gleichberechtigt:** **Grok** (SpaceXSI, früher xAI; über die xAI-Schnittstelle) und **Claude** (Anthropic). Keine ist „offiziell“ – beide stehen ab dem ersten Live-Tag öffentlich hier, damit niemand später nur die bessere KI zeigen kann.
 - Beide bekommen **dieselbe Anweisung, dieselben Eingänge und denselben Zeitpunkt** und arbeiten **unabhängig** voneinander (keine sieht die Antwort der anderen). Der Prüfwert `eingabe_sha256` in beiden Einträgen zeigt, dass die Eingaben gleich waren.
 - **Desk-Urteil nur, wenn beide einig sind** (gleiche Richtung). Sind sie uneinig, werden beide gezeigt, mit dem Hinweis **„uneinig – kein gemeinsames Urteil“**.
-- Einschätzungen erzeugt mit xAI und Claude, **keine Partnerschaft**.
+- Einschätzungen: Written with Grok (SpaceXSI) und Claude (Anthropic) · **keine Partnerschaft**.
 
 ## 2a. Was eine Einschätzung enthält
 Richtung (bullisch / neutral / bärisch), Sicherheit (niedrig / mittel / hoch), Teilnoten Technik / Makro / Stimmung (−2 bis +2), Kurs bei der Abgabe (Bid, nur zur Information),
-ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, welche KI (xAI oder Claude), verwendetes KI-Modell, Regel-Version
+ATR(14) auf H1 und D1 **zum Zeitpunkt**, Fensterlänge, berechnete Schwelle, kurze Begründung, welche KI (Grok oder Claude; im Protokoll technisch `xai` bzw. `claude`), verwendetes KI-Modell, Regel-Version
 und **alle Eingänge zum Abgabezeitpunkt** (Feld `eingaenge`, eingefroren). So lässt sich später prüfen, welche Eingänge geholfen haben.
 
 ## 2b. Eingänge der KI (für beide gleich, nur Hinweise, keine Signale)
@@ -46,11 +46,11 @@ Alle Werte werden **fertig berechnet** übergeben, jeweils mit Zahl **und** Klar
    - **Drehpunkt, R1, S1** (klassisch aus dem Vortag): „nahe R1 / S1 / Drehpunkt“, wenn der Kurs höchstens ¼ × ATR(14, H1) entfernt ist, sonst „dazwischen“.
    - **Schwankung:** ATR(14) auf H1 und D1.
    - Ist die Marktlage „seitwärts“, ist eine Bewegung über die Schwelle weniger wahrscheinlich; „neutral“ ist dann oft die ehrlichere Einschätzung (steht so in der Anweisung).
-2. **Dollar, Zinsen & Minen:** Dollar-Index, berechnet aus 5 Währungspaaren (ohne SEK, kein offizieller DXY); **US-Rendite 10 Jahre real** (FRED, Federal Reserve Bank of St. Louis, täglich); **Minen** aus dem CFTC-Bericht „Commitments of Traders“ (Gruppe Produzenten/Händler, vor allem Goldminen, die ihre künftige Förderung absichern; netto und Veränderung zur Vorwoche, wöchentlich, Stand Dienstag; nur ein schwacher Hinweis).
+2. **Dollar, Zinsen & Minen:** Dollar-Index, berechnet aus 5 Währungspaaren (ohne SEK, kein offizieller DXY); **US-Rendite 10 Jahre real** (FRED, Federal Reserve Bank of St. Louis, täglich). **Minen:** vorerst keine Daten (keine Quelle mit erlaubter öffentlicher Anzeige) – an die KIs geht kein Minen-Wert, im Bild steht „–“.
 3. **Kalender:** Termine mit gleichem Datum, gleicher Uhrzeit und gleichem Land werden **als ein Block** übergeben, wichtigste zuerst (z. B. „14:30 USD: NFP, Arbeitslosenquote, Stundenlöhne – 3 gleichzeitig, hohe Wichtigkeit“). Übergeben werden die nächsten bis zu 3 Blöcke mit mittlerer oder hoher Wichtigkeit.
 4. **News:** Ton und Menge der Gold-Nachrichten (GDELT Project) und einige Überschriften.
 5. **Stimmung (Kleinanleger):** Privattrader – Retail-Trader (Anteil long, Myfxbook) und die **Stimmung auf X**.
-6. **Großanleger (COT):** CFTC-Bericht „Commitments of Traders“ (Disaggregated, Gold COMEX), wöchentlich, Stand jeweils **Dienstag**, veröffentlicht freitags. Übergeben werden **Fonds** (Managed Money, netto, Veränderung zur Vorwoche) und **Swap Dealer** (vor allem große Banken, netto; sie sichern meist Kundengeschäfte ab, deshalb nur ein schwacher Hinweis). Die **Minen** (Produzenten/Händler) aus demselben Bericht stehen im Eingang 2. Der Bericht nennt keine Banknamen.
+6. **Großanleger (COT):** CFTC-Bericht „Commitments of Traders“ (Disaggregated, Gold COMEX), wöchentlich, Stand jeweils **Dienstag**, veröffentlicht freitags. Übergeben werden **Fonds** (Managed Money, netto, Veränderung zur Vorwoche) und **Swap Dealer** (vor allem große Banken, netto; sie sichern meist Kundengeschäfte ab, deshalb nur ein schwacher Hinweis). **Minen** (Produzenten/Händler) aus dem COT-Bericht werden **nur angezeigt** und gehen nicht an die KIs. Der Bericht nennt keine Banknamen.
 
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
 
@@ -74,10 +74,10 @@ Eingänge, Grenzwerte und Anweisung werden **nur zum 1. eines Monats** geändert
 
 ## 4. Listen und Kennzahlen (je Liste getrennt)
 Eigene Zeilen in der Trefferliste, **nie zusammengezählt**:
-- Sessions · **xAI**
+- Sessions · **Grok**
 - Sessions · **Claude**
-- Sessions · **wenn beide einig** (nur Fenster, in denen xAI und Claude dieselbe Richtung hatten = Desk-Urteil)
-- Tagesausblick · xAI / Claude (getrennt)
+- Sessions · **wenn beide einig** (nur Fenster, in denen Grok und Claude dieselbe Richtung hatten = Desk-Urteil)
+- Tagesausblick · Grok / Claude (getrennt)
 - **Fontanelli EA** · Trades
 
 Kennzahlen je Liste:

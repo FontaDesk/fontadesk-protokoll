@@ -6,7 +6,7 @@ Auch die Fehltreffer. Nichts wird gelöscht.
 
 **Keine Anlageberatung. Kein Signaldienst. Keine Empfehlung.** Die Einschätzungen sind ein offenes Experiment:
 Kann eine KI Gold besser einschätzen als ein Münzwurf? Diese Liste zeigt es – oder eben nicht.
-Zwei KIs schätzen gleichberechtigt und unabhängig ein: **xAI** und **Claude** – mit denselben Eingängen zum selben Zeitpunkt. Ein gemeinsames Desk-Urteil gibt es nur, wenn beide einig sind. Einschätzungen erzeugt mit xAI und Claude, keine Partnerschaft.
+Zwei KIs schätzen gleichberechtigt und unabhängig ein: **Grok** (SpaceXSI) und **Claude** (Anthropic) – mit denselben Eingängen zum selben Zeitpunkt. Ein gemeinsames Desk-Urteil gibt es nur, wenn beide einig sind. Einschätzungen: Written with Grok (SpaceXSI) und Claude (Anthropic) · keine Partnerschaft.
 
 | Datei / Ordner | Inhalt |
 |---|---|
