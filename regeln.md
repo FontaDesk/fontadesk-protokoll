@@ -1,7 +1,14 @@
-# FontaDesk – Regeln der Trefferliste (Version 1, ENTWURF)
+# FontaDesk – Regeln der Trefferliste (Version 1)
 
-> Entwurf vom 11.12.2026 (geändert 11.12. abends: 6 Session-Einschätzungen + Tagesausblick, Marktpausen, Zeitumstellung; 12.12.: Abgabe 5 Minuten vorher, Kursquelle, X-Stimmung; 13.12.: Claude als zweite KI, Fontanelli EA, US-Realzins; 13.12. abends: beide KIs gleichrangig, Desk-Urteil nur bei Einigkeit, Eingänge der KI genau festgelegt). Von Fonta so bestätigt. Gilt erst ab dem ersten Live-Tag; das Datum wird hier eingetragen, bevor es losgeht.
+> Stand 17.12.2026. Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
+
+## 0. Start und Testphase
+- **Livestream:** öffentlich geplant ab **Montag, 21.12.2026, abends**.
+- **Testphase:** Zuerst zeigt der Stream nur Kurs, Fontanelli EA, Makro & Stimmung und Kalender. Alle KI-Felder (Urteile, KI-Spur, Trefferliste) zeigen **„KI-Einschätzungen starten nach der Testphase“**. In der Testphase wird **nichts gewertet** und nichts ins Protokoll geschrieben.
+- **Erster Live-Tag der Trefferliste** = der erste Tag mit KI-Einschätzungen. Er wird hier **vorher** eingetragen und im Stream angekündigt: **Datum folgt.**
+- Ab dem ersten Live-Tag zählen alle Listen (Grok, Claude, wenn beide einig, Tagesausblick, Fontanelli EA) gemeinsam, nichts rückwirkend.
+- **Wochenende und Feiertage:** Der Stream zeigt „Markt geschlossen“. Es gibt dann keine Einschätzungen und keine Wertung.
 
 ## 1. Wann es Einschätzungen gibt
 Pro Handelstag gibt es **6 Session-Einschätzungen** und **1 Tagesausblick** (Berliner Zeit).
@@ -109,4 +116,12 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 Je Liste (siehe Abschnitt 4): Anzahl (abgegeben / gewertet / kein Urteil / neutral / ausgefallen / zu spät / Markt geschlossen), Quote, Punkte, Vergleiche,
 Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, Fontanelli-EA-Ergebnis, was wir ändern.
 
-**Keine Anlageberatung. Kein Signaldienst. Keine Empfehlung.**
+## 9. Quellen und Hinweise
+- **Kurse:** MT4-Brokerkurs (Bid). Der Broker wird nicht genannt.
+- **Dollar-Index:** berechnet aus 5 Währungspaaren, ohne SEK – kein offizieller Index.
+- **Weitere Quellen:** FRED (Federal Reserve Bank of St. Louis), GDELT Project, Myfxbook, CFTC (Commitments of Traders), X (über Grok).
+- **Fontanelli EA:** zugekaufter Handels-EA mit eigenen Einstellungen. Trades im Stream 5 Minuten verzögert.
+- Written with Grok (SpaceXSI) und Claude (Anthropic) · keine Partnerschaft.
+- **Impressum:** [Link folgt]
+
+**Kein Signal. Keine Anlageberatung. Kein Signaldienst. Keine Empfehlung.**
