@@ -101,10 +101,14 @@ Hinweis: Eine Bestätigung hängt oft mit der Einschätzung davor zusammen. Die 
 ## 6. Fontanelli-EA-Trades
 **Fontanelli EA: zugekaufter Handels-EA mit eigenen Einstellungen.**
 - Gezählt wird jeder **abgeschlossene** Trade ab dem ersten Live-Tag (nicht rückwirkend).
-- Der EA eröffnet je Kursziel eine eigene Order. Orders gleicher Richtung, die innerhalb von 60 Sekunden eröffnet wurden, zählen zusammen als **ein** Trade.
-- Treffer = Trade schließt insgesamt **mit Gewinn nach Kosten** (Spread, Swap, Kommission).
+- Der EA kann in einer Richtung nachkaufen und auch die Gegenrichtung öffnen. Deshalb gilt die **Korb-Regel:** Alle Orders **einer Richtung**, die gleichzeitig offen waren, zählen zusammen als **ein** Trade („Korb“). Der Trade endet, wenn die letzte Order dieses Korbs geschlossen ist. Buy-Korb und Sell-Korb werden getrennt gezählt.
+- Treffer = der ganze Korb schließt **mit Gewinn nach Kosten** (Spread, Swap, Kommission).
+- Hinweis: Bei EAs mit Nachkauf ist die Gewinnquote oft hoch, einzelne Verluste können aber groß sein. Deshalb steht neben der Quote immer das Ergebnis in Cent.
 - Immer zusätzlich das Ergebnis in **Cent**.
 - Im Stream werden Fontanelli-EA-Trades **5 Minuten verzögert** gezeigt. Das ist kein Signal und kein Signaldienst.
+
+**Änderungen am Fontanelli EA** werden hier mit Datum vermerkt (EA-Wechsel, Zeitrahmen, Zählregel). Gezählt wird ab der Änderung weiter, nichts wird neu gerechnet.
+- 19.12.2026: anderer zugekaufter EA (vorher ein EA mit einer Order je Kursziel und der 60-Sekunden-Regel); Zählregel jetzt Korb-Regel. Beides vor dem ersten Live-Tag, keine gezählten Trades betroffen.
 
 ## 7. Fälschungssicherheit
 - Jede Einschätzung wird **vor** Beginn ihres Zeitraums hier eingetragen (automatisch, 5 Minuten vorher). Die Uhrzeit des Hochladens zeigt GitHub bei jeder Änderung.
