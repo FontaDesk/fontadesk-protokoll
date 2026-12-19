@@ -28,7 +28,8 @@ Jede Session-Einschätzung gilt bis zur nächsten, damit sich nichts überlappt.
 - Bestätigungen werden ganz normal gewertet und dürfen die Richtung drehen.
 - Nur diese Zeitpunkte zählen. Zusätzliche Kommentare im Stream werden nicht gewertet.
 - Fällt eine Einschätzung aus (Technik), wird sie als „ausgefallen“ eingetragen und **nicht nachgeholt**.
-- Fällt ein Fenster in eine **Marktpause** (Wochenende, Feiertage, Weihnachten/Neujahr), wird es als **„Markt geschlossen“** eingetragen und nicht gewertet.
+- Fällt ein Fenster in eine **Marktpause** (Wochenende, Feiertage, Weihnachten/Neujahr), gibt es dafür keine Einschätzung. Das Fenster zählt als **„Markt geschlossen“** und wird nicht gewertet.
+- An **verkürzten Handelstagen** (z. B. 24.12. und 31.12.) fallen alle Fenster aus, die nicht vor dem Handelsschluss enden. Die Feiertage und Schlusszeiten stehen in einer festen Liste (`feiertage.json` im Code), die Zeiten stammen vom MT4-Brokerkurs.
 - **Zeitumstellung:** Die Zeiten bleiben immer fest in Berliner Zeit. In den Wochen, in denen die USA und Europa zu unterschiedlichen Terminen auf Sommer- bzw. Winterzeit umstellen, verschieben sich die echten Handelssessions (vor allem New York) um eine Stunde gegenüber diesen Zeiten.
 
 ## 2. Wer einschätzt
