@@ -58,7 +58,7 @@ Alle Werte werden **fertig berechnet** übergeben, jeweils mit Zahl **und** Klar
 2. **Dollar, Zinsen & Minen:** Dollar-Index, berechnet aus 5 Währungspaaren (ohne SEK, kein offizieller DXY); **US-Rendite 10 Jahre real** (FRED, Federal Reserve Bank of St. Louis, täglich); **Minen** aus dem CFTC-Bericht „Commitments of Traders“ (Gruppe Produzenten/Händler, vor allem Goldminen, die ihre künftige Förderung absichern; netto und Veränderung zur Vorwoche, wöchentlich, Stand Dienstag; nur ein schwacher Hinweis).
 3. **Kalender:** Termine mit gleichem Datum, gleicher Uhrzeit und gleichem Land werden **als ein Block** übergeben, wichtigste zuerst (z. B. „14:30 USD: NFP, Arbeitslosenquote, Stundenlöhne – 3 gleichzeitig, hohe Wichtigkeit“). Übergeben werden die nächsten bis zu 3 Blöcke mit mittlerer oder hoher Wichtigkeit.
 4. **News:** Ton und Menge der Gold-Nachrichten (GDELT Project) und einige Überschriften.
-5. **Stimmung (Kleinanleger):** Privattrader – Retail-Trader (Anteil long, Myfxbook) und die **Stimmung auf X**.
+5. **Stimmung (Kleinanleger):** Privattrader – Retail-Trader (Anteil long/short aus [Myfxbook Market Sentiment](https://www.myfxbook.com/community/outlook), höchstens alle 30 Minuten aktualisiert; im Protokoll als `privat_long_pct` mit Quelle) und die **Stimmung auf X**.
 6. **Großanleger (COT):** CFTC-Bericht „Commitments of Traders“ (Disaggregated, Gold COMEX), wöchentlich, Stand jeweils **Dienstag**, veröffentlicht freitags. Übergeben werden **Fonds** (Managed Money, netto, Veränderung zur Vorwoche) und **Swap Dealer** (vor allem große Banken, netto; sie sichern meist Kundengeschäfte ab, deshalb nur ein schwacher Hinweis). Die **Minen** (Produzenten/Händler) aus demselben Bericht stehen im Eingang 2. Der Bericht nennt keine Banknamen.
 
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
@@ -125,7 +125,7 @@ Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, 
 ## 9. Quellen und Hinweise
 - **Kurse:** MT4-Brokerkurs (Bid). Der Broker wird nicht genannt.
 - **Dollar-Index:** berechnet aus 5 Währungspaaren, ohne SEK – kein offizieller Index.
-- **Weitere Quellen:** FRED (Federal Reserve Bank of St. Louis), GDELT Project, Myfxbook, CFTC (Commitments of Traders), X (über Grok).
+- **Weitere Quellen:** FRED (Federal Reserve Bank of St. Louis), GDELT Project, [Myfxbook Market Sentiment](https://www.myfxbook.com/community/outlook) (öffentliche Anzeige mit Erlaubnis von Myfxbook vom 21.12.2026), CFTC (Commitments of Traders), X (über Grok).
 - **Fontanelli EA:** zugekaufter Handels-EA mit eigenen Einstellungen. Trades im Stream 5 Minuten verzögert.
 - Written with Grok (SpaceXSI) und Claude (Anthropic) · keine Partnerschaft.
 - **Impressum:** [Link folgt]
