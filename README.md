@@ -12,10 +12,10 @@ Zwei KIs schätzen gleichberechtigt und unabhängig ein: **Grok** (SpaceXSI) und
 |---|---|
 | `regeln.md` | die Regeln, nach denen gewertet wird |
 | `einschaetzungen/` | jede Einschätzung mit Zeit, Kurs, ATR, Richtung, Sicherheit, allen Eingängen, Prüfwert |
-| `wertungen/` | Ergebnis nach Ablauf jedes Fensters (Sessions und Tagesausblick getrennt) |
+| Einträge `startkurs`, `endkurs`, `wertung` in `einschaetzungen/` | Start- und Endkurs jedes Fensters und das Ergebnis jeder Einschätzung (Sessions und Tagesausblick getrennt) |
 | `fontanelli/` | abgeschlossene Fontanelli-EA-Trades (nach Kosten, in Cent) |
 | `korrekturen.jsonl` | Fehler werden hier ergänzt, nie überschrieben |
 
-Stand 17.12.2026: Der Livestream startet geplant am Montag, 21.12.2026, abends – zuerst in einer **Testphase ohne KI-Einschätzungen**. Der erste Tag mit KI-Einschätzungen wird in `regeln.md` (Abschnitt 0) vorher eingetragen. Bis dahin bleibt dieses Protokoll leer.
+Stand 21.12.2026: Der Livestream läuft seit Montag, 21.12.2026. **Erster Tag mit KI-Einschätzungen: Dienstag, 22.12.2026** (erste Abgabe 04:55 Uhr für das Fenster 05:00 Uhr, Berliner Zeit) – siehe `regeln.md`, Abschnitt 0. Bis dahin bleibt dieses Protokoll leer.
 
 Impressum: [Link folgt]

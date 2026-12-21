@@ -1,12 +1,13 @@
 # FontaDesk – Regeln der Trefferliste (Version 1)
 
-> Stand 17.12.2026. Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
+> Stand 21.12.2026 (Abschnitt 0: erster Live-Tag eingetragen). Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 0. Start und Testphase
-- **Livestream:** öffentlich geplant ab **Montag, 21.12.2026, abends**.
+- **Livestream:** öffentlich ab **Montag, 21.12.2026**.
 - **Testphase:** Zuerst zeigt der Stream nur Kurs, Fontanelli EA, Makro & Stimmung und Kalender. Alle KI-Felder (Urteile, KI-Spur, Trefferliste) zeigen **„KI-Einschätzungen starten nach der Testphase“**. In der Testphase wird **nichts gewertet** und nichts ins Protokoll geschrieben.
-- **Erster Live-Tag der Trefferliste** = der erste Tag mit KI-Einschätzungen. Er wird hier **vorher** eingetragen und im Stream angekündigt: **Datum folgt.**
+- **Erster Live-Tag der Trefferliste** = der erste Tag mit KI-Einschätzungen. Er wird hier **vorher** eingetragen und im Stream angekündigt: **Dienstag, 22.12.2026.** Erste Abgabe 04:55 Uhr für das Fenster Asien (05:00 Uhr Berliner Zeit). (Eingetragen am 21.12.2026, 17:45 Uhr – Fonta: „Heute ist Starttag“; das letzte Fenster des 21.12. beginnt 18:00 Uhr und war nicht mehr erreichbar.)
+- Fenster, die vor dem ersten Live-Tag liegen, gibt es nicht; nichts wird nachgeholt.
 - Ab dem ersten Live-Tag zählen alle Listen (Grok, Claude, wenn beide einig, Tagesausblick, Fontanelli EA) gemeinsam, nichts rückwirkend.
 - **Wochenende und Feiertage:** Der Stream zeigt „Markt geschlossen“. Es gibt dann keine Einschätzungen und keine Wertung.
 
