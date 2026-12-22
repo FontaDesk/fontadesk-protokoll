@@ -1,12 +1,12 @@
 # FontaDesk – Regeln der Trefferliste (Version 1)
 
-> Stand 22.12.2026 (Abschnitt 0: erster Live-Tag verschoben, neuer Termin folgt). Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
+> Stand 22.12.2026 (Abschnitt 0: erster Live-Tag 22.12.2026 ab 14:30 Uhr eingetragen). Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
 ## 0. Start und Testphase
 - **Livestream:** öffentlich ab **Montag, 21.12.2026**.
 - **Testphase:** Zuerst zeigt der Stream nur Kurs, Fontanelli EA, Makro & Stimmung und Kalender. Alle KI-Felder (Urteile, KI-Spur, Trefferliste) zeigen **„KI-Einschätzungen starten nach der Testphase“**. In der Testphase wird **nichts gewertet** und nichts ins Protokoll geschrieben.
-- **Erster Live-Tag der Trefferliste** = der erste Tag mit KI-Einschätzungen. Er wird hier **vorher** eingetragen und im Stream angekündigt. **Neuer Termin folgt.** Der zuerst eingetragene Start (Dienstag, 22.12.2026, 04:55 Uhr) ist verschoben, weil die technische Einrichtung noch nicht fertig war; am 22.12. gab es keine Einschätzungen. Vor dem neuen Termin gibt es keine Einschätzungen und nichts wird nachgeholt. (Geändert am 22.12.2026, 10:30 Uhr – Fonta: „Neuer Termin folgt“.)
+- **Erster Live-Tag der Trefferliste** = der erste Tag mit KI-Einschätzungen. Er wird hier **vorher** eingetragen und im Stream angekündigt: **Dienstag, 22.12.2026, ab dem Fenster New York (14:30 Uhr Berliner Zeit).** Erste Abgabe 14:25 Uhr. Die Fenster des 22.12. vor 14:30 Uhr gibt es nicht (sie stehen nicht im Protokoll, nichts wird nachgeholt). Der erste Tagesausblick folgt am Mittwoch, 23.12.2026, um 08:00 Uhr. (Eingetragen am 22.12.2026, 12:30 Uhr – Fonta: „ab heute“. Der zuerst genannte Start 22.12., 04:55 Uhr war verschoben worden, weil die technische Einrichtung noch nicht fertig war.)
 - Fenster, die vor dem ersten Live-Tag liegen, gibt es nicht; nichts wird nachgeholt.
 - Ab dem ersten Live-Tag zählen alle Listen (Grok, Claude, wenn beide einig, Tagesausblick, Fontanelli EA) gemeinsam, nichts rückwirkend.
 - **Wochenende und Feiertage:** Der Stream zeigt „Markt geschlossen“. Es gibt dann keine Einschätzungen und keine Wertung.
