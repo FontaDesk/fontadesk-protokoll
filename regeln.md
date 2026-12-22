@@ -65,6 +65,8 @@ Alle Werte werden **fertig berechnet** übergeben, jeweils mit Zahl **und** Klar
 
 Eingänge, Grenzwerte und Anweisung werden **nur zum 1. eines Monats** geändert und vorher hier angekündigt.
 
+Änderung vor der ersten Abgabe (22.12.2026, 13:12 Uhr, vor 14:25 Uhr): Die Eingaben beginnen jetzt mit dem heutigen Datum und Wochentag („Heute ist Dienstag, 22.12.2026. Termine mit einem anderen Datum sind nicht heute.“). Grund: Im Test hielten beide KIs Termine von morgen für heute. Fonta: „Ja korrigiere“. Keine abgegebene Einschätzung betroffen.
+
 ## 3. Wie gewertet wird
 - **Kursquelle:** Bid-Kurs aus dem **MT4 des Brokers** (MT4-Brokerkurs), jeweils der **Schluss der M1-Kerze**.
 - **Startkurs** = Schluss der M1-Kerze, die genau zum Fensterbeginn endet (für 05:00 die Kerze 04:59–05:00). Gewertet wird ab diesem Kurs, nicht ab dem Kurs bei der Abgabe. Der Startkurs wird zum Fensterbeginn hier eingetragen.
