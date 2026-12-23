@@ -3,6 +3,19 @@
 > Stand 22.12.2026 (Abschnitt 0: erster Live-Tag 22.12.2026 ab 14:30 Uhr eingetragen). Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
 
+> **Ankündigung: Regeln Version 2, gültig ab 01.01.2027 (erster Handelstag: Montag, 04.01.2027)**
+> - Statt 6 Session-Einschätzungen gibt es 15 Stunden-Einschätzungen pro Handelstag: jede volle Stunde von 05:00 bis 19:00 Uhr (Berliner Zeit).
+> - Jede Einschätzung gilt 1 Stunde und wird 5 Minuten vorher hochgeladen. Nur die letzte gilt 55 Minuten, von 19:00 bis 19:55 Uhr, damit ihr Ergebnis noch im Stream zu sehen ist.
+> - Der Tagesausblick um 08:00 Uhr bleibt.
+> - Die Rechenformel für die Schwelle bleibt gleich, gerechnet wird mit der neuen Fensterlänge (1 Stunde, beim letzten Fenster 55 Minuten).
+> - Grok und Claude nennen zu jeder Einschätzung kurz, was für steigende und was für fallende Kurse spricht.
+> - Die Stunden-Einschätzungen bekommen eine eigene Trefferliste und starten bei 0. Die Ergebnisse aus Version 1 bleiben sichtbar und werden nicht dazugezählt.
+> - Bis 31.12.2026 gilt Version 1 unverändert.
+> - Grund: mehr Einschätzungen, schneller aussagekräftige Zahlen.
+> - Hinweis: Aufeinanderfolgende Stunden ähneln sich oft. Die Zahlen können deshalb etwas zu günstig aussehen.
+>
+> (Angekündigt am 23.12.2026. Fonta: „Ja, mit Bulle/Bär“.)
+
 ## 0. Start und Testphase
 - **Livestream:** öffentlich ab **Montag, 21.12.2026**.
 - **Testphase:** Zuerst zeigt der Stream nur Kurs, Fontanelli EA, Makro & Stimmung und Kalender. Alle KI-Felder (Urteile, KI-Spur, Trefferliste) zeigen **„KI-Einschätzungen starten nach der Testphase“**. In der Testphase wird **nichts gewertet** und nichts ins Protokoll geschrieben.
