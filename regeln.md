@@ -15,6 +15,15 @@
 > - Hinweis: Aufeinanderfolgende Stunden ähneln sich oft. Die Zahlen können deshalb etwas zu günstig aussehen.
 >
 > (Angekündigt am 23.12.2026. Fonta: „Ja, mit Bulle/Bär“.)
+>
+> **Ergänzung zu Version 2, ebenfalls gültig ab 01.01.2027 (für Grok und Claude gleich):**
+> - „Neutral“ sollen die KIs nur wählen, wenn sie wirklich eine Bewegung unter der Schwelle erwarten. Sonst nennen sie die Richtung, für die mehr spricht. Dünne oder widersprüchliche Eingänge zeigen sie mit Sicherheit „niedrig“; das allein ist kein Grund mehr für „neutral“.
+> - Neuer Eingang „Bewegung zuletzt“: in wie vielen der letzten bis zu 30 ausgewerteten Fenster Gold die Schwelle erreicht hat (Tagesausblick getrennt, erst ab 5 Fenstern). Am Anfang zählen dafür auch die Session-Fenster aus Version 1. Auf die Trefferliste hat das keinen Einfluss.
+> - Fehlende Daten heißen in den Eingaben „nicht geliefert“ statt „fehlt“, mit dem Hinweis, dass das nicht „keine Nachrichten“ oder „ruhiger Markt“ bedeutet.
+> - Wertung und Schwelle bleiben gleich. Bereits abgegebene Einschätzungen werden nicht geändert.
+> - Grund: Grok wählte vom 22.12. bis 30.12.2026 (Fenster New York) in 34 von 35 Einschätzungen „neutral“. In 20 von 33 ausgewerteten Fenstern hat Gold die Schwelle aber erreicht. Die News fehlten in 34 von 35 Eingaben.
+>
+> (Angekündigt am 30.12.2026. Fonta: „Ja, zum 01.01. ändern“.)
 
 ## 0. Start und Testphase
 - **Livestream:** öffentlich ab **Montag, 21.12.2026**.
