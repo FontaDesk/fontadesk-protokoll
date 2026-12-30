@@ -20,6 +20,7 @@
 > - „Neutral“ sollen die KIs nur wählen, wenn sie wirklich eine Bewegung unter der Schwelle erwarten. Sonst nennen sie die Richtung, für die mehr spricht. Dünne oder widersprüchliche Eingänge zeigen sie mit Sicherheit „niedrig“; das allein ist kein Grund mehr für „neutral“.
 > - Neuer Eingang „Bewegung zuletzt“: in wie vielen der letzten bis zu 30 ausgewerteten Fenster Gold die Schwelle erreicht hat (Tagesausblick getrennt, erst ab 5 Fenstern). Am Anfang zählen dafür auch die Session-Fenster aus Version 1. Auf die Trefferliste hat das keinen Einfluss.
 > - Fehlende Daten heißen in den Eingaben „nicht geliefert“ statt „fehlt“, mit dem Hinweis, dass das nicht „keine Nachrichten“ oder „ruhiger Markt“ bedeutet.
+> - Großanleger und Minen (COT): Der CFTC-Bericht erscheint seit 16.12.2026 zweimal pro Woche (mittwochs mit Stand Montag, freitags mit Stand Mittwoch). Die Eingaben nennen ab 01.01.2027 den richtigen Wochentag, und „Veränderung zur Vorwoche“ vergleicht mit dem Bericht von etwa 7 Tagen vorher.
 > - Wertung und Schwelle bleiben gleich. Bereits abgegebene Einschätzungen werden nicht geändert.
 > - Grund: Grok wählte vom 22.12. bis 30.12.2026 (Fenster New York) in 34 von 35 Einschätzungen „neutral“. In 20 von 33 ausgewerteten Fenstern hat Gold die Schwelle aber erreicht. Die News fehlten in 34 von 35 Eingaben.
 >
@@ -86,6 +87,8 @@ Alle Werte werden **fertig berechnet** übergeben, jeweils mit Zahl **und** Klar
 **Stimmung auf X:** wird **1× pro Handelstag um 14:20** (Berliner Zeit, vor der US-Session, weil X dort am aktivsten ist) abgerufen (Grok, X-Suche, letzte 24 Stunden) und mit Abrufzeit hier eingetragen. Alle folgenden Einschätzungen bis zum nächsten Abruf bekommen diesen Wert als einen Hinweis unter vielen. Ist der Wert älter als 26 Stunden (z. B. Montagmorgen), wird er nicht genutzt.
 
 Eingänge, Grenzwerte und Anweisung werden **nur zum 1. eines Monats** geändert und vorher hier angekündigt.
+
+**Korrektur (eingetragen am 30.12.2026):** Die Angaben „wöchentlich, Stand Dienstag, veröffentlicht freitags“ zum COT-Bericht (Eingänge 2 und 6) stimmen seit dem 16.12.2026 nicht mehr, die CFTC veröffentlicht seitdem zweimal pro Woche. In allen Einschätzungen seit dem Start am 22.12.2026 stand deshalb ein falscher Wochentag, und als „Veränderung zur Vorwoche“ wurde die Veränderung zum vorigen Bericht übergeben. Beide KIs bekamen dieselben Angaben. Bis 31.12.2026 bleibt es so (Regeln Version 1), ab Version 2 ist es behoben. Einschätzungen und Wertungen werden nicht geändert (siehe `korrekturen.jsonl`).
 
 Änderung vor der ersten Abgabe (22.12.2026, 13:12 Uhr, vor 14:25 Uhr): Die Eingaben beginnen jetzt mit dem heutigen Datum und Wochentag („Heute ist Dienstag, 22.12.2026. Termine mit einem anderen Datum sind nicht heute.“). Grund: Im Test hielten beide KIs Termine von morgen für heute. Fonta: „Ja korrigiere“. Keine abgegebene Einschätzung betroffen.
 
