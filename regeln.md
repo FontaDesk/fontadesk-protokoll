@@ -25,6 +25,16 @@
 > - Grund: Grok wählte vom 22.12. bis 30.12.2026 (Fenster New York) in 34 von 35 Einschätzungen „neutral“. In 20 von 33 ausgewerteten Fenstern hat Gold die Schwelle aber erreicht. Die News fehlten in 34 von 35 Eingaben.
 >
 > (Angekündigt am 30.12.2026. Fonta: „Ja, zum 01.01. ändern“.)
+>
+> **Zweite Ergänzung zu Version 2, ebenfalls gültig ab 01.01.2027: anderer Abruf der News (Eingang 4, für Grok und Claude gleich):**
+> - Die Quelle bleibt das GDELT Project (gdeltproject.org). Statt der Such-Schnittstelle nutzen wir die Dateien, die GDELT alle 15 Minuten veröffentlicht.
+> - Als Gold-Nachricht zählt ein englischer Artikel, wenn GDELT ihm das Thema „Goldpreis“ gibt oder die Überschrift Goldpreis-Begriffe enthält.
+> - Ton = Durchschnitt dieser Artikel in den letzten 24 Stunden. Menge = ihr Anteil an allen Artikeln der letzten 24 Stunden, verglichen mit den 28 Tagen davor.
+> - Alte und neue Werte für Ton und Menge sind deshalb nicht direkt vergleichbar.
+> - Wertung und Schwelle bleiben gleich. Klappt der Abruf nicht, steht dort weiter „nicht geliefert“.
+> - Grund: Die Such-Schnittstelle bremst unsere Abrufe, deshalb fehlten die News seit dem 22.12.2026 abends fast immer.
+>
+> (Angekündigt am 30.12.2026. Fonta: „Ja, ab Januar“.)
 
 ## 0. Start und Testphase
 - **Livestream:** öffentlich ab **Montag, 21.12.2026**.
