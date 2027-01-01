@@ -1,8 +1,11 @@
-# FontaDesk – Regeln der Trefferliste (Version 1)
+# FontaDesk – Regeln der Trefferliste (Version 1 bis 31.12.2026, Version 2 ab 01.01.2027)
 
 > Stand 22.12.2026 (Abschnitt 0: erster Live-Tag 22.12.2026 ab 14:30 Uhr eingetragen). Von Fonta bestätigt (Entwurf vom 11.12.2026, ergänzt bis 15.12.: 6 Session-Einschätzungen + Tagesausblick, Abgabe 5 Minuten vorher, Kursquelle, Grok und Claude gleichrangig, Eingänge der KI genau festgelegt, Minen aus dem COT-Bericht).
 > Danach werden Regeln nur zum 1. eines Monats geändert und vorher angekündigt.
+> Stand 01.01.2027: Abschnitt 10 (Regeln Version 2) eingetragen, wie am 23.12.2026 angekündigt.
 
+> **Seit 01.01.2027 gilt Version 2 (Abschnitt 10).** Die Ankündigung und die beiden Ergänzungen stehen unverändert hier, damit man nachlesen kann, was wann angekündigt wurde.
+>
 > **Ankündigung: Regeln Version 2, gültig ab 01.01.2027 (erster Handelstag: Montag, 04.01.2027)**
 > - Statt 6 Session-Einschätzungen gibt es 15 Stunden-Einschätzungen pro Handelstag: jede volle Stunde von 05:00 bis 19:00 Uhr (Berliner Zeit).
 > - Jede Einschätzung gilt 1 Stunde und wird 5 Minuten vorher hochgeladen. Nur die letzte gilt 55 Minuten, von 19:00 bis 19:55 Uhr, damit ihr Ergebnis noch im Stream zu sehen ist.
@@ -166,5 +169,51 @@ Quote je Sicherheitsstufe und je Session, beste und schlechteste Einschätzung, 
 - **Fontanelli EA:** zugekaufter Handels-EA mit eigenen Einstellungen. Trades im Stream 5 Minuten verzögert.
 - Written with Grok (SpaceXSI) und Claude (Anthropic) · keine Partnerschaft.
 - **Impressum:** [Link folgt]
+
+## 10. Regeln Version 2 (gültig ab 01.01.2027)
+Ab dem 01.01.2027 ersetzt dieser Abschnitt die Abschnitte 1, 3, 4, 5 und 8, soweit sie die 6 Session-Einschätzungen betreffen. Alles andere bleibt gleich (Abgabe 5 Minuten vorher, „zu spät“, „ausgefallen“, Marktpausen, verkürzte Handelstage, Kursquelle, Start- und Endkurs, Tagesausblick, Fälschungssicherheit).
+Die beiden Ergänzungen zu Version 2 oben (Regel für „neutral“, Eingang „Bewegung zuletzt“, „nicht geliefert“, COT-Wochentag, News aus den GDELT-Dateien) gelten ebenfalls ab 01.01.2027 und ändern Abschnitt 2b entsprechend.
+
+**Wann (ersetzt Abschnitt 1):** Pro Handelstag **15 Stunden-Einschätzungen** und **1 Tagesausblick** (Berliner Zeit).
+
+| Zeitpunkt | Name | gilt bis | Fensterlänge |
+|---|---|---|---|
+| 05:00 | 05–06 Uhr | 06:00 | 1 h |
+| 06:00 | 06–07 Uhr | 07:00 | 1 h |
+| … jede volle Stunde … | | | |
+| 18:00 | 18–19 Uhr | 19:00 | 1 h |
+| 19:00 | 19:00–19:55 Uhr | 19:55 | 55 min (0,9167 h) |
+| 08:00 | **Tagesausblick** (eigene Zeile) | 08:00 nächster Handelstag | 24 h |
+
+- Abgabe jeweils 5 Minuten vorher (04:55, 05:55 … 18:55). Um 07:55 gibt es zwei Abgaben (08–09 Uhr und Tagesausblick).
+- Die Einschätzung einer Stunde wird abgegeben, während die Stunde davor noch läuft. Sie wird unabhängig gewertet.
+- **Feiertage 2027 (vorläufig):** Ganz geschlossen: Freitag 26.03.2027 (Karfreitag) und Freitag 24.12.2027 (Weihnachten, nachgeholt). Früher Handelsschluss um 20:30 Uhr am 18.01., 15.02., 31.05., 05.07., 06.09. und 25.11.2027 (US-Feiertage; die Fenster bis 19:55 Uhr laufen normal), am 26.11.2027 um 20:45 Uhr und am 18.06.2027 um 19:00 Uhr (dann fällt das Fenster 19:00–19:55 aus). Quelle: Feiertagsplan der CME für COMEX-Gold 2027. Die Zeiten des MT4-Brokers werden vor jedem dieser Tage geprüft; weicht er ab, gilt der Broker und es wird hier mit Datum vermerkt.
+
+**Was eine Einschätzung enthält (ergänzt Abschnitt 2a):** zusätzlich je 1–2 kurze Punkte, was für steigende (`bulle`) und was für fallende Kurse (`baer`) spricht. Sie zählen nicht für die Wertung.
+
+**Wertung (ändert Abschnitt 3):**
+- Schwelle Stunden-Einschätzungen: ¼ × ATR(14, H1) × √1 = ¼ × ATR(14, H1). Beispiel bei ATR(14, H1) = 10 $ → 2,50 $.
+- Letztes Fenster (19:00–19:55): ¼ × ATR(14, H1) × √(55/60). Beispiel bei ATR(14, H1) = 10 $ → 2,39 $. Endkurs = Schluss der M1-Kerze, die um 19:55 endet.
+- Der Endkurs einer Stunde und der Startkurs der nächsten sind dieselbe M1-Kerze.
+- Stunden-Liste und Tagesausblick werden getrennt ausgewertet und nie zusammengezählt.
+
+**Listen (ändert Abschnitt 4):**
+- Stunden · Grok
+- Stunden · Claude
+- Stunden · wenn beide einig
+- Tagesausblick · Grok / Claude (getrennt)
+- Fontanelli EA · Trades
+- **Version 1 · Sessions Grok / Claude (bis 31.12.2026)** – bleibt sichtbar, wird nicht dazugezählt.
+- Trefferquote je Sicherheitsstufe und **je Stunde** (statt je Session).
+- Die Stunden-Listen starten am 04.01.2027 bei 0.
+- Der Tagesausblick vom 31.12.2026 endet am 04.01.2027 um 08:00 Uhr und zählt noch zu Version 1.
+
+**Aussagekraft (ergänzt Abschnitt 5):** Die Grenzen (100 Wertungen ab 59 % usw.) bleiben. Aufeinanderfolgende Stunden ähneln sich oft. Die Zahlen können deshalb etwas zu günstig aussehen.
+
+**Monatsauswertung (ändert Abschnitt 8):** „je Session“ wird „je Stunde“. Version 1 wird für Dezember 2026 noch einmal getrennt ausgewertet.
+
+**Im Protokoll:** Jede Einschätzung hat das Feld `regeln` („v1“ oder „v2“). Stunden-Einschätzungen haben die Art `stunde` (Version 1: `session`).
+
+(Eingetragen am 01.01.2027, wie am 23.12.2026 angekündigt. Fonta am 23.12.2026: „Erkläre mir erst die 4 Regeln anhand eines Screenshot danach kannst du sie eintrage“; die Erklärung kam am selben Tag, bis 31.12.2026 gab es keinen Einwand.)
 
 **Kein Signal. Keine Anlageberatung. Kein Signaldienst. Keine Empfehlung.**
